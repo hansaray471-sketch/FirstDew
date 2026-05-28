@@ -1,0 +1,56 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+<div class="container py-3"><%- include('../partials/flash') %></div>
+
+<main class="container py-4">
+  <a href="/dealer/browse" class="fd-link-red mb-4 d-inline-block">← Back to Browse</a>
+
+  <div class="row g-4">
+    <!-- Image Gallery -->
+    <div class="col-md-6">
+      <% if (product.images && product.images.length) { %>
+        <img src="<%= product.images[0] %>" alt="<%= product.title %>" class="fd-detail-main-img mb-2" id="mainImg" />
+        <div class="d-flex gap-2 flex-wrap">
+          <% product.images.forEach((img, i) => { %>
+            <img src="<%= img %>" class="fd-thumb <%= i === 0 ? 'active' : '' %>"
+                 onclick="document.getElementById('mainImg').src='<%= img %>'; document.querySelectorAll('.fd-thumb').forEach(t=>t.classList.remove('active')); this.classList.add('active')" />
+          <% }) %>
+        </div>
+      <% } else { %>
+        <div class="fd-product-no-img fd-detail-main-img"><i class="bi bi-image" style="font-size:3rem"></i></div>
+      <% } %>
+    </div>
+
+    <!-- Details -->
+    <div class="col-md-6">
+      <h2 class="fd-page-title"><%= product.title %></h2>
+      <p class="text-muted">SKU: <strong><%= product.sku %></strong> &nbsp;·&nbsp; <%= product.category?.name %></p>
+      <% if (product.collection) { %>
+        <p class="text-muted small">Collection: <%= product.collection.name %></p>
+      <% } %>
+
+      <div class="fd-price-block my-3">
+        <span class="fd-price-big">₹<%= product.dealerPrice %></span>
+        <span class="fd-mrp ms-3">MRP ₹<%= product.mrp %></span>
+      </div>
+
+      <% if (product.sizes && product.sizes.length) { %>
+      <div class="mb-3">
+        <div class="fw-semibold mb-2">Sizes Available:</div>
+        <div class="d-flex flex-wrap gap-2">
+          <% product.sizes.forEach(s => { %>
+            <span class="fd-size-tag"><%= s.label %></span>
+          <% }) %>
+        </div>
+      </div>
+      <% } %>
+
+      <% if (product.description) { %>
+        <p class="text-muted mt-3"><%= product.description %></p>
+      <% } %>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>

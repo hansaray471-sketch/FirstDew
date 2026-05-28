@@ -1,0 +1,64 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+<div class="container py-3"><%- include('../partials/flash') %></div>
+
+<main class="container py-4">
+  <h2 class="fd-page-title mb-4">Browse Designs</h2>
+
+  <!-- Search & Filters -->
+  <form class="row g-2 mb-4" method="GET">
+    <div class="col-12 col-md-4">
+      <input type="text" name="search" class="form-control fd-input" placeholder="Search by name or SKU…" value="<%= query.search || '' %>" />
+    </div>
+    <div class="col-6 col-md-3">
+      <select name="collection" class="form-select fd-input">
+        <option value="">All Collections</option>
+        <% collections.forEach(c => { %>
+          <option value="<%= c._id %>" <%= query.collection == c._id ? 'selected' : '' %>><%= c.name %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="col-6 col-md-3">
+      <select name="category" class="form-select fd-input">
+        <option value="">All Categories</option>
+        <% categories.forEach(c => { %>
+          <option value="<%= c._id %>" <%= query.category == c._id ? 'selected' : '' %>><%= c.name %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="col-auto">
+      <button class="btn fd-btn-primary">Search</button>
+    </div>
+  </form>
+
+  <div class="row g-3">
+    <% products.forEach(p => { %>
+    <div class="col-6 col-md-4 col-lg-3">
+      <a href="/dealer/product/<%= p._id %>" class="text-decoration-none">
+        <div class="fd-product-card">
+          <div class="fd-product-img-wrap">
+            <% if (p.images && p.images.length) { %>
+              <img src="<%= p.images[0] %>" alt="<%= p.title %>" class="fd-product-img" />
+            <% } else { %>
+              <div class="fd-product-no-img"><i class="bi bi-image"></i></div>
+            <% } %>
+            <span class="fd-sku-badge"><%= p.sku %></span>
+            <% if (p.isNewArrival) { %><span class="fd-new-badge">NEW</span><% } %>
+          </div>
+          <div class="fd-product-body">
+            <div class="fd-product-title"><%= p.title %></div>
+            <div class="fd-product-cat text-muted small"><%= p.category?.name %></div>
+            <div class="fd-product-price">₹<%= p.dealerPrice %></div>
+          </div>
+        </div>
+      </a>
+    </div>
+    <% }) %>
+    <% if (!products.length) { %>
+      <div class="col-12 text-muted py-4 text-center">No products found.</div>
+    <% } %>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>

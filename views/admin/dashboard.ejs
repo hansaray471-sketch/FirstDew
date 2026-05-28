@@ -1,0 +1,80 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+<div class="container py-3"><%- include('../partials/flash') %></div>
+
+<main class="container py-4">
+  <h2 class="fd-page-title">Dashboard</h2>
+
+  <div class="row g-4 mt-1">
+    <div class="col-6 col-md-3">
+      <div class="fd-stat-card">
+        <i class="bi bi-people fd-stat-icon"></i>
+        <div class="fd-stat-num"><%= dealers %></div>
+        <div class="fd-stat-label">Dealers</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="fd-stat-card">
+        <i class="bi bi-box fd-stat-icon"></i>
+        <div class="fd-stat-num"><%= products %></div>
+        <div class="fd-stat-label">Products</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="fd-stat-card">
+        <i class="bi bi-tag fd-stat-icon"></i>
+        <div class="fd-stat-num"><%= categories %></div>
+        <div class="fd-stat-label">Categories</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="fd-stat-card">
+        <i class="bi bi-collection fd-stat-icon"></i>
+        <div class="fd-stat-num"><%= collections %></div>
+        <div class="fd-stat-label">Collections</div>
+      </div>
+    </div>
+  </div>
+
+  <h5 class="mt-5 mb-3 fw-semibold">Quick Actions</h5>
+  <div class="row g-3">
+    <div class="col-12 col-md-4">
+      <a href="/admin/products/new" class="fd-quick-link">
+        <i class="bi bi-plus-circle me-2"></i>Add New Product
+      </a>
+    </div>
+    <div class="col-12 col-md-4">
+      <a href="/admin/dealers" class="fd-quick-link">
+        <i class="bi bi-person-plus me-2"></i>Manage Dealers
+      </a>
+    </div>
+    <div class="col-12 col-md-4">
+      <a href="/admin/staff" class="fd-quick-link">
+        <i class="bi bi-person-badge me-2"></i>Manage Staff
+      </a>
+    </div>
+    <div class="col-12 col-md-4">
+      <a href="/admin/ledger" class="fd-quick-link">
+        <i class="bi bi-journal-plus me-2"></i>Ledger Entries
+      </a>
+    </div>
+    <div class="col-12 col-md-4">
+      <a href="/admin/categories" class="fd-quick-link">
+        <i class="bi bi-tag me-2"></i>Manage Categories
+      </a>
+    </div>
+    <div class="col-12 col-md-4">
+      <a href="/admin/collections" class="fd-quick-link">
+        <i class="bi bi-collection me-2"></i>Manage Collections
+      </a>
+    </div>
+    <div class="col-12 col-md-4">
+      <a href="/admin/products" class="fd-quick-link">
+        <i class="bi bi-grid me-2"></i>All Products
+      </a>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>

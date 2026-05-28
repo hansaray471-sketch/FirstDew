@@ -1,0 +1,108 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+<div class="container py-3"><%- include('../partials/flash') %></div>
+
+<main class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fd-page-title mb-0">Dealers</h2>
+    <button class="btn fd-btn-primary" data-bs-toggle="modal" data-bs-target="#addDealerModal">
+      <i class="bi bi-person-plus me-1"></i> Add Dealer
+    </button>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table fd-table">
+      <thead>
+        <tr>
+          <th>Business</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>City</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% dealers.forEach(d => { %>
+        <tr>
+          <td><strong><%= d.businessName || '—' %></strong></td>
+          <td><%= d.name %></td>
+          <td><%= d.email %></td>
+          <td><%= d.phone || '—' %></td>
+          <td><%= d.city || '—' %></td>
+          <td>
+            <span class="badge <%= d.isActive ? 'bg-success' : 'bg-secondary' %>">
+              <%= d.isActive ? 'Active' : 'Disabled' %>
+            </span>
+          </td>
+          <td>
+            <div class="d-flex gap-2">
+              <a href="/admin/ledger/<%= d._id %>" class="btn btn-outline-dark btn-sm">
+                <i class="bi bi-journal-text"></i> Ledger
+              </a>
+              <form action="/admin/dealers/<%= d._id %>/toggle?_method=PUT" method="POST">
+                <button class="btn btn-sm <%= d.isActive ? 'btn-outline-warning' : 'btn-outline-success' %>">
+                  <%= d.isActive ? 'Disable' : 'Enable' %>
+                </button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        <% }) %>
+        <% if (!dealers.length) { %>
+          <tr><td colspan="7" class="text-center text-muted">No dealers yet.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<!-- Add Dealer Modal -->
+<div class="modal fade" id="addDealerModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header fd-modal-header">
+        <h5 class="modal-title">Add Dealer Account</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <form action="/admin/dealers" method="POST">
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Full Name *</label>
+              <input type="text" name="name" class="form-control fd-input" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Business Name</label>
+              <input type="text" name="businessName" class="form-control fd-input" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email *</label>
+              <input type="email" name="email" class="form-control fd-input" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Phone</label>
+              <input type="text" name="phone" class="form-control fd-input" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">City</label>
+              <input type="text" name="city" class="form-control fd-input" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Password *</label>
+              <input type="password" name="password" class="form-control fd-input" required />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn fd-btn-primary">Create Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>

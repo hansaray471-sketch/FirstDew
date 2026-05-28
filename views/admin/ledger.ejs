@@ -1,0 +1,23 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+<div class="container py-3"><%- include('../partials/flash') %></div>
+
+<main class="container py-4" style="max-width:600px">
+  <h2 class="fd-page-title">Ledger — Select Dealer</h2>
+  <p class="text-muted">Choose a dealer to view or add ledger entries.</p>
+
+  <div class="list-group mt-3">
+    <% dealers.forEach(d => { %>
+    <a href="/admin/ledger/<%= d._id %>" class="list-group-item list-group-item-action fd-dealer-list-item">
+      <div class="fw-semibold"><%= d.businessName || d.name %></div>
+      <div class="text-muted small"><%= d.name %> &nbsp;·&nbsp; <%= d.city || '' %></div>
+    </a>
+    <% }) %>
+    <% if (!dealers.length) { %>
+      <div class="text-muted py-3">No active dealers found.</div>
+    <% } %>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>

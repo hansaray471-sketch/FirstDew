@@ -1,0 +1,40 @@
+<nav class="navbar navbar-expand-lg fd-navbar">
+  <div class="container">
+    <a class="navbar-brand fd-brand" href="<%= user ? (user.role === 'dealer' ? '/dealer/dashboard' : user.role === 'staff' ? '/staff/dashboard' : '/admin/dashboard') : '/login' %>">
+      <span class="fd-logo-mark">FD</span>
+      <span class="fd-brand-name">FirstDew</span>
+    </a>
+    <% if (user) { %>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <% if (user.role === 'dealer') { %>
+          <li class="nav-item"><a class="nav-link" href="/dealer/dashboard"><i class="bi bi-house"></i> Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/dealer/browse"><i class="bi bi-grid"></i> Browse</a></li>
+          <li class="nav-item"><a class="nav-link" href="/dealer/ledger"><i class="bi bi-journal-text"></i> My Ledger</a></li>
+        <% } else if (user.role === 'owner') { %>
+          <li class="nav-item"><a class="nav-link" href="/admin/dashboard"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/products"><i class="bi bi-box"></i> Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/categories"><i class="bi bi-tag"></i> Categories</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/collections"><i class="bi bi-collection"></i> Collections</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/dealers"><i class="bi bi-people"></i> Dealers</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/staff"><i class="bi bi-person-badge"></i> Staff</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/ledger"><i class="bi bi-journal-text"></i> Ledger</a></li>
+        <% } else { %>
+          <li class="nav-item"><a class="nav-link" href="/staff/dashboard"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="/staff/products"><i class="bi bi-box"></i> Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="/staff/ledger"><i class="bi bi-journal-text"></i> Ledger</a></li>
+        <% } %>
+        <li class="nav-item ms-lg-2">
+          <span class="fd-user-badge"><i class="bi bi-person-circle"></i> <%= user.name %></span>
+        </li>
+        <li class="nav-item">
+          <a href="/logout" class="btn btn-outline-danger btn-sm ms-lg-2">Logout</a>
+        </li>
+      </ul>
+    </div>
+    <% } %>
+  </div>
+</nav>

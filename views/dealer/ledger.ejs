@@ -1,0 +1,39 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+<div class="container py-3"><%- include('../partials/flash') %></div>
+
+<main class="container py-4">
+  <h2 class="fd-page-title mb-4">My Ledger</h2>
+
+  <div class="fd-balance-card <%= balance > 0 ? 'fd-balance-due' : 'fd-balance-clear' %> mb-4" style="max-width:300px">
+    <div class="fd-balance-label">Current Balance</div>
+    <div class="fd-balance-amount">₹<%= Math.abs(balance).toLocaleString('en-IN') %></div>
+    <div class="fd-balance-status"><%= balance > 0 ? 'Amount Due' : balance < 0 ? 'Overpaid' : 'Settled ✓' %></div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table fd-table">
+      <thead>
+        <tr><th>Date</th><th>Type</th><th>Amount</th><th>Note</th></tr>
+      </thead>
+      <tbody>
+        <% entries.forEach(e => { %>
+        <tr>
+          <td><%= new Date(e.date).toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' }) %></td>
+          <td><span class="badge <%= e.type === 'debit' ? 'bg-danger' : 'bg-success' %>">
+            <%= e.type === 'debit' ? 'Debit' : 'Credit' %>
+          </span></td>
+          <td class="fw-semibold">₹<%= e.amount.toLocaleString('en-IN') %></td>
+          <td class="text-muted small"><%= e.note || '—' %></td>
+        </tr>
+        <% }) %>
+        <% if (!entries.length) { %>
+          <tr><td colspan="4" class="text-center text-muted py-4">No transactions yet.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>

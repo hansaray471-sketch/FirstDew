@@ -1,0 +1,76 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+<div class="container py-3"><%- include('../partials/flash') %></div>
+
+<main class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-1">
+    <h2 class="fd-page-title mb-0"><%= dealer.businessName || dealer.name %></h2>
+    <a href="/admin/ledger" class="btn btn-outline-secondary btn-sm">← Back</a>
+  </div>
+  <p class="text-muted mb-4"><%= dealer.email %> &nbsp;·&nbsp; <%= dealer.city || '' %></p>
+
+  <div class="row g-4">
+    <!-- Balance Card -->
+    <div class="col-md-4">
+      <div class="fd-balance-card <%= balance > 0 ? 'fd-balance-due' : 'fd-balance-clear' %>">
+        <div class="fd-balance-label">Current Balance</div>
+        <div class="fd-balance-amount">₹<%= Math.abs(balance).toLocaleString('en-IN') %></div>
+        <div class="fd-balance-status"><%= balance > 0 ? 'Amount Due' : balance < 0 ? 'Overpaid' : 'Settled' %></div>
+      </div>
+
+      <!-- Add Entry -->
+      <div class="fd-add-entry-card mt-3">
+        <h6 class="fw-semibold mb-3">Add Entry</h6>
+        <form action="/admin/ledger/<%= dealer._id %>" method="POST">
+          <div class="mb-2">
+            <select name="type" class="form-select form-select-sm fd-input" required>
+              <option value="debit">Debit (amount owed by dealer)</option>
+              <option value="credit">Credit (payment received)</option>
+            </select>
+          </div>
+          <div class="mb-2">
+            <input type="number" name="amount" class="form-control form-control-sm fd-input" placeholder="Amount (₹)" required />
+          </div>
+          <div class="mb-2">
+            <input type="date" name="date" class="form-control form-control-sm fd-input" value="<%= new Date().toISOString().split('T')[0] %>" />
+          </div>
+          <div class="mb-3">
+            <input type="text" name="note" class="form-control form-control-sm fd-input" placeholder="Note / bill ref (optional)" />
+          </div>
+          <button type="submit" class="btn fd-btn-primary w-100">Add Entry</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Entries Table -->
+    <div class="col-md-8">
+      <div class="table-responsive">
+        <table class="table fd-table">
+          <thead>
+            <tr><th>Date</th><th>Type</th><th>Amount</th><th>Note</th></tr>
+          </thead>
+          <tbody>
+            <% entries.forEach(e => { %>
+            <tr>
+              <td><%= new Date(e.date).toLocaleDateString('en-IN') %></td>
+              <td>
+                <span class="badge <%= e.type === 'debit' ? 'bg-danger' : 'bg-success' %>">
+                  <%= e.type.charAt(0).toUpperCase() + e.type.slice(1) %>
+                </span>
+              </td>
+              <td class="fw-semibold">₹<%= e.amount.toLocaleString('en-IN') %></td>
+              <td class="text-muted small"><%= e.note || '—' %></td>
+            </tr>
+            <% }) %>
+            <% if (!entries.length) { %>
+              <tr><td colspan="4" class="text-center text-muted">No entries yet.</td></tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>

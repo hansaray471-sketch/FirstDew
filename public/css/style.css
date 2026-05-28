@@ -1,0 +1,261 @@
+/* ============================================
+   FIRSTDEW — Brand CSS
+   Colors: Red #D10000 | Black #111 | White #fff
+   Fonts: Playfair Display (headings) | Inter (body)
+   ============================================ */
+
+:root {
+  --fd-red: #D10000;
+  --fd-red-dark: #a80000;
+  --fd-black: #111111;
+  --fd-gray: #555555;
+  --fd-light: #f8f8f8;
+  --fd-border: #e0e0e0;
+}
+
+* { box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; color: var(--fd-black); background: #fff; }
+
+h1, h2, h3, .fd-page-title { font-family: 'Playfair Display', serif; }
+.fd-page-title { font-size: 1.75rem; font-weight: 700; color: var(--fd-black); }
+.fd-red { color: var(--fd-red); }
+.fd-link-red { color: var(--fd-red); text-decoration: none; font-weight: 600; }
+.fd-link-red:hover { color: var(--fd-red-dark); text-decoration: underline; }
+
+/* ---- NAVBAR ---- */
+.fd-navbar {
+  background: var(--fd-black);
+  padding: 0.6rem 0;
+  border-bottom: 3px solid var(--fd-red);
+}
+.fd-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.fd-logo { height: 42px; width: auto; filter: brightness(0) invert(1); }
+.fd-logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px; height: 40px;
+  background: #fff;
+  color: var(--fd-black);
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1rem;
+  border-radius: 6px;
+  border-bottom: 3px solid var(--fd-red);
+  letter-spacing: -1px;
+}
+.fd-brand-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 1px;
+}
+.fd-navbar .nav-link { color: rgba(255,255,255,0.85) !important; font-size: 0.9rem; padding: 0.4rem 0.7rem; }
+.fd-navbar .nav-link:hover { color: var(--fd-red) !important; }
+.fd-navbar .navbar-toggler { border-color: rgba(255,255,255,0.3); }
+.fd-navbar .navbar-toggler-icon { filter: invert(1); }
+.fd-user-badge {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+
+/* ---- BUTTONS ---- */
+.fd-btn-primary {
+  background: var(--fd-red);
+  border: 2px solid var(--fd-red);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+.fd-btn-primary:hover { background: var(--fd-red-dark); border-color: var(--fd-red-dark); color: #fff; }
+.fd-btn-outline {
+  border: 2px solid var(--fd-black);
+  color: var(--fd-black);
+  font-weight: 600;
+  border-radius: 6px;
+}
+.fd-btn-outline:hover { background: var(--fd-black); color: #fff; }
+
+/* ---- FORM INPUTS ---- */
+.fd-input { border: 1.5px solid var(--fd-border); border-radius: 6px; }
+.fd-input:focus { border-color: var(--fd-red); box-shadow: 0 0 0 3px rgba(209,0,0,0.1); outline: none; }
+
+/* ---- LOGIN PAGE ---- */
+.fd-login-body {
+  min-height: 100vh;
+  background: var(--fd-black);
+  display: flex; align-items: center; justify-content: center;
+}
+.fd-login-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 2.5rem 2rem;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+.fd-login-logo { text-align: center; margin-bottom: 1.5rem; }
+.fd-login-logo img { height: 70px; }
+.fd-login-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-weight: 700;
+  color: var(--fd-black);
+  margin-top: 0.5rem;
+}
+.fd-login-tagline { color: var(--fd-gray); font-size: 0.9rem; }
+
+/* ---- STAT CARDS (Dashboard) ---- */
+.fd-stat-card {
+  background: var(--fd-light);
+  border: 1.5px solid var(--fd-border);
+  border-radius: 10px;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  transition: box-shadow 0.2s;
+}
+.fd-stat-card:hover { box-shadow: 0 4px 20px rgba(209,0,0,0.1); border-color: var(--fd-red); }
+.fd-stat-icon { font-size: 2rem; color: var(--fd-red); }
+.fd-stat-num { font-size: 2rem; font-weight: 700; font-family: 'Playfair Display', serif; }
+.fd-stat-label { font-size: 0.85rem; color: var(--fd-gray); text-transform: uppercase; letter-spacing: 1px; }
+
+/* ---- QUICK LINKS ---- */
+.fd-quick-link {
+  display: flex;
+  align-items: center;
+  background: var(--fd-black);
+  color: #fff;
+  text-decoration: none;
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background 0.2s;
+}
+.fd-quick-link:hover { background: var(--fd-red); color: #fff; }
+.fd-quick-link i { font-size: 1.2rem; }
+
+/* ---- PRODUCT CARDS ---- */
+.fd-product-card {
+  border: 1.5px solid var(--fd-border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.fd-product-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.1); transform: translateY(-2px); }
+.fd-product-img-wrap { position: relative; padding-top: 100%; overflow: hidden; background: var(--fd-light); }
+.fd-product-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fd-product-no-img {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: #ccc; font-size: 2.5rem;
+}
+.fd-product-body { padding: 0.75rem; }
+.fd-product-title { font-weight: 600; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fd-product-cat { font-size: 0.78rem; }
+.fd-product-price { font-weight: 700; color: var(--fd-red); font-size: 1rem; margin-top: 0.25rem; }
+.fd-mrp { text-decoration: line-through; color: var(--fd-gray); font-size: 0.82rem; font-weight: 400; }
+.fd-sku-badge {
+  position: absolute; top: 8px; left: 8px;
+  background: var(--fd-black); color: #fff;
+  font-size: 0.7rem; padding: 2px 7px; border-radius: 4px; font-weight: 600;
+}
+.fd-new-badge {
+  position: absolute; top: 8px; right: 8px;
+  background: var(--fd-red); color: #fff;
+  font-size: 0.7rem; padding: 2px 7px; border-radius: 4px; font-weight: 700;
+}
+
+/* ---- CATEGORY CARDS ---- */
+.fd-cat-card { border: 1.5px solid var(--fd-border); border-radius: 10px; overflow: hidden; text-align: center; padding-bottom: 0.75rem; }
+.fd-cat-img { width: 100%; height: 120px; object-fit: cover; }
+.fd-cat-placeholder { height: 120px; background: var(--fd-light); display: flex; align-items: center; justify-content: center; color: #ccc; font-size: 2.5rem; }
+.fd-cat-name { font-weight: 600; margin-top: 0.5rem; }
+
+/* ---- COLLECTION CARDS ---- */
+.fd-col-card { border: 1.5px solid var(--fd-border); border-radius: 10px; overflow: hidden; }
+.fd-col-img { width: 100%; height: 150px; object-fit: cover; }
+
+/* ---- TABLE ---- */
+.fd-table thead { background: var(--fd-black); color: #fff; }
+.fd-table thead th { font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; border: none; }
+.fd-table tbody tr:hover { background: #fafafa; }
+
+/* ---- LEDGER / BALANCE ---- */
+.fd-balance-card {
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  color: #fff;
+}
+.fd-balance-due { background: var(--fd-red); }
+.fd-balance-clear { background: #1a7a4a; }
+.fd-balance-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.8; }
+.fd-balance-amount { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; line-height: 1.1; }
+.fd-balance-status { font-size: 0.85rem; opacity: 0.9; margin-top: 0.3rem; }
+
+.fd-add-entry-card { background: var(--fd-light); border: 1.5px solid var(--fd-border); border-radius: 10px; padding: 1.25rem; }
+
+.fd-dealer-list-item:hover { background: var(--fd-light); border-left: 3px solid var(--fd-red); }
+
+/* ---- DEALER WELCOME ---- */
+.fd-dealer-welcome { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; }
+.fd-balance-mini {
+  border-radius: 8px;
+  padding: 0.75rem 1.25rem;
+  display: flex; flex-direction: column; align-items: flex-end;
+  gap: 2px;
+}
+.fd-balance-mini.due { background: #fff0f0; border: 1.5px solid #ffcccc; }
+.fd-balance-mini.clear { background: #f0fff5; border: 1.5px solid #b2f0cc; }
+.fd-balance-mini strong { font-size: 1.3rem; font-weight: 700; }
+
+/* ---- PRODUCT DETAIL ---- */
+.fd-detail-main-img { width: 100%; border-radius: 10px; object-fit: cover; max-height: 420px; }
+.fd-thumb {
+  width: 64px; height: 64px; object-fit: cover;
+  border-radius: 6px; cursor: pointer; border: 2px solid transparent;
+}
+.fd-thumb.active, .fd-thumb:hover { border-color: var(--fd-red); }
+.fd-price-big { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--fd-red); }
+.fd-size-tag {
+  display: inline-block;
+  border: 1.5px solid var(--fd-black);
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ---- SIZE CHECKBOXES ---- */
+.fd-size-check { cursor: pointer; }
+.fd-size-check input { display: none; }
+.fd-size-check span {
+  display: inline-block;
+  border: 1.5px solid var(--fd-border);
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  user-select: none;
+  transition: all 0.15s;
+}
+.fd-size-check input:checked + span { background: var(--fd-black); color: #fff; border-color: var(--fd-black); }
+
+/* ---- MODAL ---- */
+.fd-modal-header { background: var(--fd-black); color: #fff; border-radius: 0; }
+
+/* ---- FOOTER ---- */
+.fd-footer { background: var(--fd-light); border-top: 3px solid var(--fd-red); padding: 1.5rem 0; }
+.fd-footer-logo { height: 36px; opacity: 0.5; }
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 576px) {
+  .fd-page-title { font-size: 1.4rem; }
+  .fd-balance-amount { font-size: 2rem; }
+}
